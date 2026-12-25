@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyGenius — Learn Python</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Highlight.js -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🐍</div>
+      <span>PyGenius</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a></li>
+      <li><a href="/learn" class="active"><i class="fa-solid fa-book-open"></i> Learn</a></li>
+      <li><a href="/about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-theme" id="theme-toggle" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+      <a href="/chat" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-robot"></i> Ask AI
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a>
+    <a href="/learn" class="active"><i class="fa-solid fa-book-open"></i> Learn</a>
+    <a href="/about"><i class="fa-solid fa-circle-info"></i> About</a>
+  </div>
+
+  <!-- ===== LEARN PAGE ===== -->
+  <div class="learn-page">
+
+    <!-- Hero -->
+    <div class="learn-hero">
+      <div style="position: relative; z-index: 1;">
+        <div class="hero-badge" style="display: inline-flex; margin-bottom: 1rem;">
+          <i class="fa-solid fa-graduation-cap"></i> Python Learning Hub
+        </div>
+        <h1>Learn <span class="gradient-text">Python</span> Step by Step</h1>
+        <p>Explore {{ topics_total }} topics — from beginner basics to advanced concepts. Click any topic to view a full explanation, code examples, and real-world use cases.</p>
+
+        <!-- Search -->
+        <div style="margin-top: 1.75rem; max-width: 460px; margin-left: auto; margin-right: auto;">
+          <div style="display: flex; align-items: center; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 18px; gap: 10px; transition: border-color var(--trans);"
+               id="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+            <input type="text" id="topic-search"
+                   placeholder="Search topics... e.g. loops, OOP, lambda"
+                   style="background: transparent; border: none; outline: none; color: var(--text-primary); font-size: 0.9rem; font-family: inherit; flex: 1;" />
+            <button onclick="clearSearch()" id="search-clear"
+                    style="display:none; background:none; border:none; color: var(--text-muted); cursor: pointer; font-size: 0.85rem;">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="all" onclick="filterTopics('all', this)">
+        <i class="fa-solid fa-layer-group"></i> All Topics
+      </button>
+      <button class="filter-tab" data-filter="Beginner" onclick="filterTopics('Beginner', this)">
+        <i class="fa-solid fa-seedling"></i> Beginner
+      </button>
+      <button class="filter-tab" data-filter="Intermediate" onclick="filterTopics('Intermediate', this)">
+        <i class="fa-solid fa-code"></i> Intermediate
+      </button>
+      <button class="filter-tab" data-filter="Advanced" onclick="filterTopics('Advanced', this)">
+        <i class="fa-solid fa-rocket"></i> Advanced
+      </button>
+    </div>
+
+    <!-- Topics by Category -->
+    {% set cat_icons = {
+      "Beginner":     "fa-seedling",
+      "Intermediate": "fa-code",
+      "Advanced":     "fa-rocket"
+    } %}
+    {% set card_icons = {
+      "python introduction": "fa-python",
+      "variables":           "fa-database",
+      "data types":          "fa-shapes",
+      "operators":           "fa-calculator",
+      "conditional statements": "fa-code-branch",
+      "loops":               "fa-rotate",
+      "for loop":            "fa-arrows-rotate",
+      "while loop":          "fa-repeat",
+      "functions":           "fa-cube",
+      "lists":               "fa-list",
+      "tuples":              "fa-circle-nodes",
+      "sets":                "fa-circle-dot",
+      "dictionaries":        "fa-book",
+      "strings":             "fa-font",
+      "arrays":              "fa-table-cells",
+      "oop concepts":        "fa-diagram-project",
+      "classes and objects": "fa-object-group",
+      "inheritance":         "fa-sitemap",
+      "polymorphism":        "fa-masks-theater",
+      "encapsulation":       "fa-lock",
+      "abstraction":         "fa-eye-slash",
+      "exception handling":  "fa-shield-halved",
+      "file handling":       "fa-file-code",
+      "modules":             "fa-puzzle-piece",
+      "packages":            "fa-box",
+      "lambda functions":    "fa-bolt",
+      "list comprehension":  "fa-filter",
+      "recursion":           "fa-infinity",
+      "python libraries":    "fa-layer-group"
+    } %}
+
+    {% for category, topic_list in topics_by_category.items() %}
+    <div class="category-section" data-category="{{ category }}">
+      <div class="category-header">
+        <span class="category-badge badge-{{ category | lower }}">
+          <i class="fa-solid {{ cat_icons.get(category, 'fa-circle') }}"></i>
+          {{ category }}
+        </span>
+        <div class="category-line"></div>
+        <span style="font-size: 0.8rem; color: var(--text-muted); white-space: nowrap;">{{ topic_list | length }} topics</span>
+      </div>
+
+      <div class="topics-grid">
+        {% for topic in topic_list %}
+        <div class="topic-card"
+             data-key="{{ topic.key }}"
+             data-category="{{ topic.category }}"
+             data-title="{{ topic.title | lower }}"
+             onclick="openTopicModal('{{ topic.key }}')">
+
+          <div class="topic-card-icon">
+            <i class="fa-solid {{ card_icons.get(topic.key, 'fa-code') }}"></i>
+          </div>
+
+          <h3>{{ topic.title }}</h3>
+          <p>{{ topic.short_desc }}</p>
+
+          <div class="topic-card-footer">
+            <span class="diff-badge diff-{{ topic.difficulty | lower }}">
+              {{ topic.difficulty }}
+            </span>
+            <button class="btn-learn" onclick="event.stopPropagation(); openTopicModal('{{ topic.key }}')">
+              Learn More <i class="fa-solid fa-arrow-right" style="font-size: 0.7rem;"></i>
+            </button>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+
+    <!-- No results -->
+    <div id="no-results" style="display:none; text-align:center; padding: 4rem 2rem; color: var(--text-muted);">
+      <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; margin-bottom: 1rem; opacity: 0.4;"></i>
+      <p style="font-size: 1rem;">No topics match your search.</p>
+      <button onclick="clearSearch()" class="btn btn-secondary btn-sm" style="margin-top: 1rem;">Clear Search</button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+
+      <!-- Three-column row -->
+      <div class="site-footer__inner">
+
+        <!-- Left — brand -->
+        <div class="site-footer__brand">
+          <a href="/" class="site-footer__logo">
+            <span class="site-footer__logo-icon" aria-hidden="true">🐍</span>
+            PyGenius
+          </a>
+          <p class="site-footer__tagline">Your Personal Python Learning Assistant.</p>
+        </div>
+
+        <!-- Centre — nav links -->
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <span class="site-footer__nav-label">Pages</span>
+          <a href="/">Home</a>
+          <a href="/chat">Ask Python</a>
+          <a href="/learn">Learn Python</a>
+          <a href="/about">About</a>
+        </nav>
+
+        <!-- Right — built-with note -->
+        <div class="site-footer__meta">
+          <p class="site-footer__built">
+            Built with <strong>Python</strong> and <strong>Flask</strong>.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="site-footer__divider"><hr /></div>
+
+      <!-- Copyright bar -->
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">&copy; 2026 PyGenius. All rights reserved.</p>
+      </div>
+
+    </footer>
+
+  </div><!-- end learn-page -->
+
+  <!-- ===== TOPIC MODAL ===== -->
+  <div class="modal-overlay" id="topic-modal" onclick="closeModalOutside(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <div style="font-size: 0.75rem; color: var(--accent-purple); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 4px;" id="modal-category">Topic</div>
+          <h2 id="modal-title">Topic Title</h2>
+        </div>
+        <button class="modal-close" onclick="closeTopicModal()">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Content injected by JS -->
+      </div>
+      <div class="modal-footer">
+        <a id="modal-ask-btn" href="/chat" class="btn btn-primary btn-sm">
+          <i class="fa-solid fa-comments"></i> Ask in Chat
+        </a>
+        <button class="btn btn-secondary btn-sm" onclick="closeTopicModal()">
+          <i class="fa-solid fa-xmark"></i> Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Highlight.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+
+  <!-- Main JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+  <script>
+    // Pass topics count to template
+    const TOTAL_TOPICS = {{ topics_total }};
+  </script>
+
+</body>
+</html>

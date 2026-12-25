@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyGenius — About</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🐍</div>
+      <span>PyGenius</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a></li>
+      <li><a href="/learn"><i class="fa-solid fa-book-open"></i> Learn</a></li>
+      <li><a href="/about" class="active"><i class="fa-solid fa-circle-info"></i> About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-theme" id="theme-toggle" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+      <a href="/chat" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-robot"></i> Start Chatting
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a>
+    <a href="/learn"><i class="fa-solid fa-book-open"></i> Learn</a>
+    <a href="/about" class="active"><i class="fa-solid fa-circle-info"></i> About</a>
+  </div>
+
+  <!-- ===== ABOUT PAGE ===== -->
+  <div class="about-page">
+
+    <!-- Hero -->
+    <div class="about-hero">
+      <div class="hero-badge" style="display:inline-flex; margin-bottom: 1rem;">
+        <i class="fa-solid fa-circle-info"></i> About PyGenius
+      </div>
+      <h1>About <span class="gradient-text">PyGenius</span></h1>
+      <p>
+        PyGenius is a smart, modern, AI-powered Python programming assistant
+        built to make learning Python faster, easier, and more enjoyable.
+      </p>
+    </div>
+
+    <!-- Content -->
+    <div class="about-content">
+
+      <!-- Project Introduction -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-purple">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <h2>Project Introduction</h2>
+        </div>
+        <p>
+          <strong>PyGenius</strong> is a personal Python Question-Answering chatbot that helps
+          students, developers, and learners get instant, accurate answers to their Python
+          programming questions. Instead of searching through documentation or Stack Overflow,
+          you can simply ask in natural language and receive structured answers with code examples.
+        </p>
+        <p>
+          Built as a full-stack web application, PyGenius combines a beautiful, modern user interface
+          with a smart matching engine that understands different phrasings of the same question.
+          Whether you're a complete beginner or preparing for a technical interview, PyGenius has
+          you covered with <strong>{{ topics_count }} comprehensive Python topics</strong>.
+        </p>
+      </div>
+
+      <!-- Project Objectives -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-blue">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <h2>Project Objectives</h2>
+        </div>
+        <div class="feature-list">
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Provide instant Python answers in natural language
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Cover all essential Python programming topics
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Show syntax-highlighted, runnable code examples
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Implement smart NLP-based question matching
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Build a professional, portfolio-quality web app
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Support chat history and session management
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Create a fully responsive, accessible interface
+          </div>
+          <div class="feature-list-item">
+            <i class="fa-solid fa-check-circle"></i>
+            Demonstrate full-stack web development skills
+          </div>
+        </div>
+      </div>
+
+      <!-- Technologies Used -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-cyan">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+          <h2>Technologies Used</h2>
+        </div>
+        <div class="tech-grid">
+          <div class="tech-item">
+            <i class="fa-brands fa-python"></i>
+            Python 3.x
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-flask"></i>
+            Flask Framework
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-database"></i>
+            SQLite Database
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-brain"></i>
+            Scikit-learn (TF-IDF)
+          </div>
+          <div class="tech-item">
+            <i class="fa-brands fa-html5"></i>
+            HTML5 / Jinja2
+          </div>
+          <div class="tech-item">
+            <i class="fa-brands fa-css3-alt"></i>
+            CSS3 / Glassmorphism
+          </div>
+          <div class="tech-item">
+            <i class="fa-brands fa-js"></i>
+            Vanilla JavaScript
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-code"></i>
+            Highlight.js
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-icons"></i>
+            Font Awesome 6
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-font"></i>
+            Google Fonts (Inter)
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-server"></i>
+            RESTful API (JSON)
+          </div>
+          <div class="tech-item">
+            <i class="fa-solid fa-mobile-screen"></i>
+            Responsive Design
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Features -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-green">
+            <i class="fa-solid fa-star"></i>
+          </div>
+          <h2>Main Features</h2>
+        </div>
+        <div class="feature-list">
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Natural language question input</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> TF-IDF + cosine similarity matching</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Keyword boost scoring</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> {{ topics_count }} Python topics with rich answers</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Syntax-highlighted code blocks</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Copy code to clipboard</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Typing animation indicator</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Chat history (SQLite persistent)</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Clear conversation button</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Suggested questions</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Sidebar topic navigator</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Dark / light mode toggle</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Python Learn page with topic cards</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Topic detail modal</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Live stats counter</div>
+          <div class="feature-list-item"><i class="fa-solid fa-check-circle"></i> Fully responsive (mobile, tablet, desktop)</div>
+        </div>
+      </div>
+
+      <!-- How the Chatbot Works -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-yellow">
+            <i class="fa-solid fa-gears"></i>
+          </div>
+          <h2>How the Chatbot Works</h2>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>User Sends a Question</h4>
+              <p>The user types a natural language Python question in the chat input and presses Enter or the Send button.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Frontend Sends API Request</h4>
+              <p>JavaScript sends a POST request to <code style="color: var(--accent-purple); background: rgba(108,99,255,0.1); padding: 1px 6px; border-radius: 3px;">/api/chat</code> with the question as JSON.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Flask Processes the Request</h4>
+              <p>The Flask backend receives the question, validates it, and passes it to the chatbot engine.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>TF-IDF + Cosine Similarity Matching</h4>
+              <p>The chatbot engine transforms the question using TF-IDF vectorisation, then computes cosine similarity against all 30 topic documents in the knowledge base.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Keyword Boost Scoring</h4>
+              <p>The TF-IDF score is combined with a keyword overlap boost (35% weight) to improve accuracy for short or ambiguous queries.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <h4>Best Match Selected</h4>
+              <p>The topic with the highest combined score is selected. If the score falls below the confidence threshold, a friendly fallback message is returned.</p>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-num">7</div>
+            <div class="step-content">
+              <h4>Answer Returned &amp; Stored</h4>
+              <p>The HTML-formatted answer is returned as JSON, saved to the SQLite database, and rendered in the chat with syntax-highlighted code blocks.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- API Reference -->
+      <div class="about-block">
+        <div class="about-block-header">
+          <div class="about-block-icon icon-pink">
+            <i class="fa-solid fa-plug"></i>
+          </div>
+          <h2>API Endpoints</h2>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+          {% set apis = [
+            ("POST", "/api/chat",      "Send a question and receive an AI answer from the knowledge base"),
+            ("GET",  "/api/topics",    "Get all available Python topics grouped by category"),
+            ("GET",  "/api/history",   "Retrieve chat history for the current session"),
+            ("DELETE","/api/history",  "Clear chat history (session or all)"),
+            ("GET",  "/api/stats",     "Get live statistics (questions answered, topic count)"),
+            ("GET",  "/api/suggested", "Get the list of suggested questions")
+          ] %}
+          {% for method, endpoint, desc in apis %}
+          <div style="display:flex; align-items:flex-start; gap: 1rem; padding: 10px 14px; background: var(--bg-card-hover); border: 1px solid var(--border); border-radius: var(--radius-sm);">
+            <span style="
+              padding: 2px 8px;
+              border-radius: 4px;
+              font-size: 0.72rem;
+              font-weight: 700;
+              font-family: monospace;
+              flex-shrink: 0;
+              {% if method == 'POST' %}background: rgba(16,185,129,0.15); color: var(--accent-green);
+              {% elif method == 'GET' %}background: rgba(59,130,246,0.15); color: var(--accent-blue);
+              {% else %}background: rgba(236,72,153,0.15); color: var(--accent-pink);{% endif %}
+            ">{{ method }}</span>
+            <div>
+              <code style="color: var(--accent-purple); font-size: 0.85rem;">{{ endpoint }}</code>
+              <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 2px 0 0;">{{ desc }}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+    </div><!-- end about-content -->
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <h2>Start Learning Python Today 🐍</h2>
+      <p>Open the chatbot and ask your first Python question right now.</p>
+      <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="/chat" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-comments"></i> Open Chatbot
+        </a>
+        <a href="/learn" class="btn btn-secondary btn-lg">
+          <i class="fa-solid fa-book-open"></i> Browse Topics
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+
+      <!-- Three-column row -->
+      <div class="site-footer__inner">
+
+        <!-- Left — brand -->
+        <div class="site-footer__brand">
+          <a href="/" class="site-footer__logo">
+            <span class="site-footer__logo-icon" aria-hidden="true">🐍</span>
+            PyGenius
+          </a>
+          <p class="site-footer__tagline">Your Personal Python Learning Assistant.</p>
+        </div>
+
+        <!-- Centre — nav links -->
+        <nav class="site-footer__nav" aria-label="Footer navigation">
+          <span class="site-footer__nav-label">Pages</span>
+          <a href="/">Home</a>
+          <a href="/chat">Ask Python</a>
+          <a href="/learn">Learn Python</a>
+          <a href="/about">About</a>
+        </nav>
+
+        <!-- Right — built-with note -->
+        <div class="site-footer__meta">
+          <p class="site-footer__built">
+            Built with <strong>Python</strong> and <strong>Flask</strong>.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="site-footer__divider"><hr /></div>
+
+      <!-- Copyright bar -->
+      <div class="site-footer__bottom">
+        <p class="site-footer__copy">&copy; 2026 PyGenius. All rights reserved.</p>
+      </div>
+
+    </footer>
+
+  </div><!-- end about-page -->
+
+  <!-- Main JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PyGenius — Your Personal Python AI Assistant</title>
+  <meta name="description" content="PyGenius is a smart Python Q&A chatbot. Ask any Python programming question and get instant, accurate answers." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="/" class="nav-logo">
+      <div class="logo-icon">🐍</div>
+      <span>PyGenius</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="/" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+      <li><a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a></li>
+      <li><a href="/learn"><i class="fa-solid fa-book-open"></i> Learn</a></li>
+      <li><a href="/about"><i class="fa-solid fa-circle-info"></i> About</a></li>
+    </ul>
+
+    <div class="nav-actions">
+      <button class="btn-theme" id="theme-toggle" title="Toggle theme">
+        <i class="fa-solid fa-moon" id="theme-icon"></i>
+      </button>
+      <a href="/chat" class="btn btn-primary btn-sm">
+        <i class="fa-solid fa-robot"></i> Start Chatting
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="/" class="active"><i class="fa-solid fa-house"></i> Home</a>
+    <a href="/chat"><i class="fa-solid fa-comments"></i> Chat</a>
+    <a href="/learn"><i class="fa-solid fa-book-open"></i> Learn</a>
+    <a href="/about"><i class="fa-solid fa-circle-info"></i> About</a>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        AI-Powered Python Learning
+      </div>
+
+      <h1 class="hero-title">
+        Your Personal<br />
+        <span class="gradient-text">Python AI Assistant</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Learn Python smarter. Ask anything. Get instant, accurate answers
+        powered by a rich knowledge base — from basics to advanced concepts.
+      </p>
+
+      <div class="hero-actions">
+        <a href="/chat" class="btn btn-primary btn-lg">
+          <i class="fa-solid fa-comments"></i> Start Chatting
+        </a>
+        <a href="/learn" class="btn btn-secondary btn-lg">
+          <i class="fa-solid fa-book-open"></i> Browse Topics
+        </a>
+      </div>
+
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-questions">{{ total_questions }}</span>
+          <span class="stat-label">Questions Answered</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">{{ topics_count }}</span>
+          <span class="stat-label">Python Topics</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Free to Use</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">24/7</span>
+          <span class="stat-label">Always Available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <div style="background: var(--bg-secondary);">
+    <section class="section">
+      <div class="text-center">
+        <span class="section-label">Why PyGenius?</span>
+        <h2 class="section-title">Everything you need to master Python</h2>
+        <p class="section-sub">A smart, fast, and beautiful way to learn Python programming from scratch.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon icon-purple">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3>Smart AI Matching</h3>
+          <p>TF-IDF and cosine similarity engine understands your natural language questions and finds the most relevant answer from the knowledge base.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-blue">
+            <i class="fa-solid fa-code"></i>
+          </div>
+          <h3>Live Code Examples</h3>
+          <p>Every answer includes real, runnable Python code examples with syntax highlighting, expected outputs, and copy-to-clipboard support.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-cyan">
+            <i class="fa-solid fa-layer-group"></i>
+          </div>
+          <h3>30 Python Topics</h3>
+          <p>Comprehensive coverage from beginner basics (variables, loops) to advanced topics (recursion, OOP, decorators, Python libraries).</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-green">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+          </div>
+          <h3>Chat History</h3>
+          <p>Your conversations are automatically saved so you can review previous answers and pick up right where you left off.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-yellow">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <h3>Fully Responsive</h3>
+          <p>Looks and works beautifully on desktop, tablet, and mobile. Learn Python anywhere, anytime, on any device.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon icon-pink">
+            <i class="fa-solid fa-palette"></i>
+          </div>
+          <h3>Dark &amp; Light Mode</h3>
+          <p>Switch between a gorgeous dark navy interface and a clean light mode — your preference is automatically saved.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== TOPICS PREVIEW ===== -->
+  <section class="section text-center">
+    <span class="section-label">Knowledge Base</span>
+    <h2 class="section-title">Topics I can answer</h2>
+    <p class="section-sub">Ask about any of these Python topics and get detailed explanations with code examples.</p>
+
+    <div class="topics-preview">
+      {% set chips = [
+        "Python Basics", "Variables", "Data Types", "Operators",
+        "If-Else", "For Loop", "While Loop", "Functions",
+        "Lists", "Tuples", "Sets", "Dictionaries", "Strings",
+        "OOP", "Classes", "Inheritance", "Polymorphism",
+        "Encapsulation", "Abstraction", "Exception Handling",
+        "File Handling", "Modules", "Packages", "Lambda",
+        "List Comprehension", "Recursion", "NumPy", "Pandas",
+        "Flask", "Scikit-learn"
+      ] %}
+      {% for chip in chips %}
+        <span class="topic-chip">{{ chip }}</span>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- ===== SUGGESTED QUESTIONS ===== -->
+  <div style="background: var(--bg-secondary);">
+    <section class="section text-center">
+      <span class="section-label">Try Asking</span>
+      <h2 class="section-title">Sample questions to get started</h2>
+      <p class="section-sub">Click any question below to open the chatbot with that question pre-filled.</p>
+
+      <div class="features-grid" style="margin-top: 2rem;">
+        {% for q in suggested %}
+        <a href="/chat?q={{ q | urlencode }}"
+           class="feature-card"
+           style="text-decoration: none; cursor: pointer; display: flex; flex-direction: row; align-items: flex-start; gap: 1rem; padding: 1.25rem 1.5rem;">
+          <div class="feature-icon icon-purple" style="margin: 0; flex-shrink: 0; width: 40px; height: 40px;">
+            <i class="fa-solid fa-circle-question"></i>
+          </div>
+          <div style="text-align: left;">
+            <p style="color: var(--text-primary); font-size: 0.9rem; font-weight: 500; margin: 0;">{{ q }}</p>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== CTA ===== -->
+  <section class="cta-section">
+    <h2>Ready to master Python? 🐍</h2>
+    <p>Ask your first question now and experience the power of AI-assisted Python learning.</p>
+    <a href="/chat" class="btn btn-primary btn-lg">
+      <i class="fa-solid fa-robot"></i> Open Chatbot
+    </a>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer" role="contentinfo">
+
+    <!-- Three-column row -->
+    <div class="site-footer__inner">
+
+      <!-- Left — brand -->
+      <div class="site-footer__brand">
+        <a href="/" class="site-footer__logo">
+          <span class="site-footer__logo-icon" aria-hidden="true">🐍</span>
+          PyGenius
+        </a>
+        <p class="site-footer__tagline">Your Personal Python Learning Assistant.</p>
+      </div>
+
+      <!-- Centre — nav links -->
+      <nav class="site-footer__nav" aria-label="Footer navigation">
+        <span class="site-footer__nav-label">Pages</span>
+        <a href="/">Home</a>
+        <a href="/chat">Ask Python</a>
+        <a href="/learn">Learn Python</a>
+        <a href="/about">About</a>
+      </nav>
+
+      <!-- Right — built-with note -->
+      <div class="site-footer__meta">
+        <p class="site-footer__built">
+          Built with <strong>Python</strong> and <strong>Flask</strong>.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="site-footer__divider"><hr /></div>
+
+    <!-- Copyright bar -->
+    <div class="site-footer__bottom">
+      <p class="site-footer__copy">&copy; 2026 PyGenius. All rights reserved.</p>
+    </div>
+
+  </footer>
+
+  <!-- Main JS -->
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
